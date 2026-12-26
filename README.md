@@ -7,7 +7,7 @@ De app is één bestand, `index.html`. Zet hem online met GitHub Pages (Settings
 ## Bestanden
 - `index.html`: de app zoals hij online staat, gemaakt uit `src/`. Niet met de hand aanpassen.
 - `status.json`: laatste stand van liften en pistes. `python3 status.py` haalt een nieuwe op.
-- `src/app.html`: de broncode van de app. Na een wijziging: `cd src && python3 emit.py` (vereist `networkx`).
+- `src/app.html`: de broncode van de app. Na een wijziging: `cd src && python3 emit.py` (vereist `networkx`, `numpy` en `shapely`).
 - `src/build.py`, `q.py`, `far.py`, `sat.py`, `satimg.py`, `pano.py`: maken het pistenetwerk en de kaartbeelden. De zware ruwe hoogte- en satellietdata staan niet in deze map.
 - `tests/`: Playwright-tests. `node tests/alles.js` draait ze allemaal.
 - `sw.js`, `manifest.webmanifest`: de app werkt ook zonder bereik en kan op je beginscherm.
