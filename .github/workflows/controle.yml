@@ -25,5 +25,5 @@ jobs:
         run: cd "$(mktemp -d)" && (python3 "$GITHUB_WORKSPACE/status.py" || (sleep 45 && python3 "$GITHUB_WORKSPACE/status.py"))
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit
       - run: node tests/alles.js
-      - name: Delen, gps en openen in de motor van Safari
-        run: BROWSER=webkit node tests/alles.js delen gps
+      - name: Delen en gps in de motor van Safari
+        run: BROWSER=webkit node tests/delen.js; BROWSER=webkit node tests/alles.js delen; BROWSER=webkit node tests/alles.js gps
