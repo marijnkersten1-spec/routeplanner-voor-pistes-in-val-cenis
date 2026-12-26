@@ -76,7 +76,7 @@ a{color:inherit}
 body.leeg #prof,body.leeg #mode,body.leeg .sh,body.leeg [data-tab=route] .note{display:none}.nog{flex:1}.nog .num{font-size:28px!important;display:block}body:not(.leeg) #home{display:none!important}
 @media(max-width:600px),(max-width:860px) and (min-height:501px){#key,#zi,#zo{display:none!important}#grd{top:12px!important}#grd button{min-height:44px}#pick{top:72px!important}#hint,body.big #hint{right:auto;left:12px;bottom:32px;padding:11px 14px}body:not(.leeg) #hint{display:none}#body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
 #body label:has(#nodrag){min-height:44px}@media(max-height:500px){#key,#zi,#zo{display:none!important}#grd{top:12px!important}}
-#toast{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));background:#171b21;color:#fff;border-radius:16px;padding:12px 8px 12px 16px;display:flex;gap:8px;align-items:center;font-size:15px;line-height:1.4;box-shadow:0 6px 24px #0006}#toast[hidden]{display:none}#toast div{flex:1}#toast button{background:none;border:0;color:#fff;font-size:22px;min-width:44px}body.leeg #panel header{padding-bottom:14px}#pick{pointer-events:none}#pick button{pointer-events:auto}
+#toast{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));background:#171b21;color:#fff;border-radius:16px;padding:12px 8px 12px 16px;display:flex;gap:8px;align-items:center;font-size:15px;line-height:1.4;box-shadow:0 6px 24px #0006}#toast[hidden]{display:none}#toast div{flex:1}#toast button{background:none;border:0;color:#fff;font-size:22px;min-width:44px}body.leeg #panel header{padding-bottom:14px}#pick{pointer-events:none}#pick button,#pick a{pointer-events:auto}#pick{padding-right:44px!important}#pick .px{position:absolute;right:0;top:0;width:44px;height:44px;background:none;border:0;color:#fff;font-size:22px}#pick .pk{display:block;width:100%;margin-top:10px;background:#ff7a28;color:#171b21;border:0;border-radius:11px;min-height:46px;line-height:46px;padding:0 14px;text-align:center;text-decoration:none;font-weight:600}
 .dl{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}.dl>*{display:grid;place-items:center;background:#1faa53!important;border:0;color:#08210f!important;font-weight:600;border-radius:12px;min-height:52px;padding:6px;text-decoration:none;font-size:17px;white-space:nowrap}.sh h2{font-size:21px}#dtx{font:15px/1.45 Barlow,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:16px;background:#fff;color:#171b21;user-select:text;-webkit-user-select:text}#dtx[hidden]{display:none}#dlg .row button[hidden]{display:none}
 button[hidden]{display:none!important}
 #home{display:grid;grid-template-columns:1fr 1fr;gap:10px}#home button{min-height:54px;font-weight:600}#home[hidden]{display:none}#back{grid-column:1/-1}
@@ -293,7 +293,7 @@ const segs=set=>[...D.E.map((e,r)=>['p',r,set.E[r]]),...L.map((l,r)=>['l',r,[...
 function near(x,y,set,only){let b=null;for(const[t,r,c]of segs(set)){if(only&&t!==only)continue;let T=0,at=0,bd=1/0;for(let i=2;i<c.length;i+=2){const ax=c[i-2],ay=c[i-1],dx=c[i]-ax,dy=c[i+1]-ay,l=Math.hypot(dx,dy)||1e-6,q=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(l*l))),d=Math.hypot(x-ax-q*dx,y-ay-q*dy);if(d<bd){bd=d;at=T+q*l}T+=l}if(!b||bd<b.d)b={t,r,f:at/(T||1),d:bd}}return b}
 const herePt=()=>ptAt(S.here,SET[S.kaart]);
 function ptAt(h,set){const c=h.t==='l'?[...set.V[L[h.r].u],...set.V[L[h.r].v]]:set.E[h.r];let T=0;for(let i=2;i<c.length;i+=2)T+=Math.hypot(c[i]-c[i-2],c[i+1]-c[i-1]);let q=h.f*T;for(let i=2;i<c.length;i+=2){const l=Math.hypot(c[i]-c[i-2],c[i+1]-c[i-1]);if(q<=l)return[c[i-2]+(c[i]-c[i-2])*q/(l||1),c[i-1]+(c[i+1]-c[i-1])*q/(l||1)];q-=l}return c.slice(-2)}
-const say=t=>{$('pick').hidden=!t;$('pick').textContent=t||''},pickOn=v=>{pick=v;if(v&&small()&&lvl===2)sheet(1);$('map').classList.toggle('picking',v);if(!v)say('')};
+const say=(t,k)=>{const e=$('pick');e.hidden=!t;e.textContent=t||'';if(t&&k){const a=document.createElement(k.url?'a':'button');a.textContent=k.t;a.className='pk';if(k.url){a.href=k.url;a.target='_blank';a.rel='noopener'}else a.onclick=ev=>{ev.stopPropagation();k.f()};e.append(a)}if(t){const x=document.createElement('button');x.className='px';x.textContent='×';x.setAttribute('aria-label','Sluiten');x.onclick=()=>{stopGps();pend=false;pickOn(false);say('')};e.append(x)}},pickOn=v=>{pick=v;if(v&&small()&&lvl)sheet(0);$('map').classList.toggle('picking',v);if(!v)say('')};
 function setHere(n,jump){S.here={t:n.t,r:n.r,f:n.f,at:Date.now()};if(pend){pend=false;return toPin()}if(S.from==='here')go(false);else{save();labels()}const h=herePt();if(jump)setView({x:h[0]-1500,y:h[1]-1500*view.h/view.w,w:3000,h:3000*view.h/view.w});
  const nm=n.t==='l'?'Lift '+L[n.r].n:G[D.E[n.r][3]].n;sel=null;$('card').hidden=false;$('card').innerHTML=`<h2>Je bent hier</h2><p>${esc(nm)}</p><button class="x" id="cx" aria-label="Sluiten">×</button><div class="row"><button class="pri" id="ch">Start route hier, nu</button><button id="cp">Andere plek</button></div>`;
  $('cx').onclick=hide;$('cp').onclick=()=>{hide();stopGps();pickOn(true);say('Tik op de kaart waar je nu bent.')};$('ch').onclick=()=>{hide();change(()=>{S.from='here';S.t0=hhmm(nowMin());S.fac=1})}}
@@ -315,21 +315,25 @@ function goPin(){hide();if(S.here&&Date.now()-S.here.at<3e5)return toPin();pend=
 $('spz').onclick=()=>{if(small())sheet(1);placePin()};
 $('gc').onclick=()=>{const p=readPin($('code').value);$('ce').textContent=p?'':'Deze link klopt niet. Plak het hele bericht.';if(p){$('code').value='';S.pin=p;save();goPin()}};
 let gps=null;const stopGps=()=>{if(gps!==null){navigator.geolocation.clearWatch(gps);gps=null}};
-const manual=t=>{stopGps();pickOn(true);say(t+' Tik op de kaart waar je nu bent'+(pend?', dan krijg je de route naar '+S.pin.n:'')+'.')};
+const manual=(t,k)=>{stopGps();pickOn(true);say(t+' Tik op de kaart waar je nu bent'+(pend?', dan krijg je de route naar '+S.pin.n:'')+'.',k)};
+const opnieuw={t:'Probeer gps opnieuw',f:()=>{const q=pend;pickOn(false);pend=q;locate()}},metGps=()=>({t:'Open de app met gps',url:URL0+(S.pin&&pend?`#pin-${pinCode()}-${slug(S.pin.n)||'speld'}`:'')});
 let noGps=false;const NG='Gps werkt niet binnen Claude.';
-const wacht=t=>{pickOn(true);say(t+' Of tik op de kaart waar je nu bent.')};
-function locate(){hide();stopGps();const inC=self!==top;if(noGps||!navigator.geolocation||(document.featurePolicy&&!document.featurePolicy.allowsFeature('geolocation')))return manual(NG);
+const wacht=t=>{pickOn(true);say(t+' Of tik op de kaart waar je nu bent.',opnieuw)};
+function locate(){hide();stopGps();const inC=self!==top;if(noGps||!navigator.geolocation||(document.featurePolicy&&!document.featurePolicy.allowsFeature('geolocation')))return manual(NG,metGps());
  say('Je locatie wordt gezocht…');let first=true,t0=Date.now(),best=null;
  // geen antwoord: de kaart kan alvast aangetikt worden, maar gps blijft doorzoeken
- const wt=setTimeout(()=>{if(!first)return;if(inC){first=false;noGps=true;return manual(NG)}wacht('Gps zoekt nog. Kies “Sta toe” als je telefoon erom vraagt.')},inC?4000:9000);
+ const wt=setTimeout(()=>{if(!first)return;if(inC){first=false;noGps=true;return manual(NG,metGps())}wacht('Gps zoekt nog. Kies “Sta toe” als je telefoon erom vraagt.')},inC?4000:9000);
  const zet=p=>{const{longitude:lo,latitude:la}=p.coords,x=10967.1-(lo-6.816)*78336.42,y=(la-45.2505)*111200,n=near(x,y,SET.sat);
-  if(n.d>1500){if(first){first=false;const rd=Math.PI/180,a=Math.sin((la-45.275)*rd/2)**2+Math.cos(la*rd)*Math.cos(45.275*rd)*Math.sin((lo-6.886)*rd/2)**2,d=Math.round(12742*Math.asin(Math.sqrt(a)));manual(`Gps werkt, maar je bent nu ${d>1?d+' km van Val Cenis':'buiten de pistes'}.`)}return}
+  if(n.d>1500||p.coords.accuracy>1000){if(!first)return;if(first){first=false;const rd=Math.PI/180,a=Math.sin((la-45.275)*rd/2)**2+Math.cos(la*rd)*Math.cos(45.275*rd)*Math.sin((lo-6.886)*rd/2)**2,d=Math.round(12742*Math.asin(Math.sqrt(a)));if(d<30&&p.coords.accuracy>1000)manual('Je telefoon geeft alleen een grove plek. Zet “Exacte locatie” aan bij Locatievoorzieningen, Safari-websites.',opnieuw);else manual(`Gps werkt, maar je bent nu ${d>1?d+' km van Val Cenis':'buiten de pistes'}.`,opnieuw)}return}
   if(first){first=false;pickOn(false);say('');setHere(n,true)}else{S.here={t:n.t,r:n.r,f:n.f,at:Date.now()};labels()}};
- const id=gps=navigator.geolocation.watchPosition(p=>{if(gps!==id&&gps!==null)return;clearTimeout(wt);
+ let id;const op=p=>{if(gps!==id)return;clearTimeout(wt);
   // eerst even wachten op een nauwkeurige plek
   if(first&&p.coords.accuracy>120&&Date.now()-t0<8000){if(!best)setTimeout(()=>{if(first&&gps===id)zet(best)},Math.max(500,8000-Date.now()+t0));best=p;return}zet(p)},
- e=>{if(!first)return;if(e.code===1){clearTimeout(wt);first=false;noGps=inC;manual(inC?NG:'Je locatie staat uit. Op iPhone: Instellingen, Privacy en beveiliging, Locatievoorzieningen, Safari-websites, Bij gebruik van app.')}else{clearTimeout(wt);wacht('Nog geen gps-signaal, ik zoek door.')}},{enableHighAccuracy:true,timeout:20000,maximumAge:5000})}
-$('loc').onclick=()=>{pend=false;if(pick){stopGps();pickOn(false)}else locate()};
+ mis=e=>{if(!first||gps!==id)return;clearTimeout(wt);if(e.code===1){first=false;noGps=inC;if(inC)manual(NG,metGps());else manual('Je locatie staat uit. Zet aan in Instellingen: Privacy en beveiliging, Locatievoorzieningen, Safari-websites. Open de app daarna opnieuw.',opnieuw)}else wacht('Nog geen gps-signaal, ik zoek door.')};
+ id=gps=navigator.geolocation.watchPosition(op,mis,{enableHighAccuracy:true,timeout:20000,maximumAge:5000});
+ // tweede manier: sneller en minder nauwkeurig, voor telefoons die op de eerste geen antwoord geven
+ navigator.geolocation.getCurrentPosition?.(p=>{if(first)op(p)},()=>{},{enableHighAccuracy:false,timeout:15000,maximumAge:60000})}
+$('loc').onclick=()=>{if(pick==='pin')pend=false;const q=pend;pickOn(false);pend=q;locate()};
 $('svg').addEventListener('click',e=>{if(lp){lp=false;return}if(moved>6)return;if(pick){if(pick!=='pin')stopGps();const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('svg').getScreenCTM().inverse()),w=pick;pickOn(false);if(w==='pin'){setPin(q);return pinCard()}return setHere(near(q.x,q.y,SET[S.kaart]))}
  if(e.target.closest('[data-pin]'))return pinCard();const k=e.target.dataset?.k;k?card(k):hide()});
 const km=m=>(m/1000).toFixed(1).replace('.',',')+' km',cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -378,7 +382,7 @@ function change(fn,f=false){selStep=-1;hist.push(JSON.stringify(S));if(hist.leng
 for(const i of['from','to','t0','max','hrs','wait'])$(i).onchange=()=>{if(i==='t0'&&!$(i).value)return;if(i==='from'&&$(i).value==='here'&&!S.here){$(i).value=S.from;return locate()}change(()=>S[i]=$(i).value,i==='from'||i==='to')};
 $('grd').onclick=e=>{const g=e.target.dataset.g;if(!g||g===S.kaart)return;S.kaart=g;hide();ground();base();drawRoute();save();fit(all())};
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab(t);if(small()&&lvl===0)sheet(1)}};
-function tab(t){for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const q of document.querySelectorAll('[data-tab]'))q.hidden=q.dataset.tab!==t||(q.id==='live'&&!LIVE);$('body').scrollTop=0};
+function tab(t){for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const q of document.querySelectorAll('[data-tab]'))q.hidden=q.dataset.tab!==t||(q.id==='live'&&!LIVE);$('body').scrollTop=0;if(t==='route'&&R)share()};
 $('nodrag').onchange=e=>change(()=>S.nodrag=e.target.checked);
 $('pace').onclick=e=>{const v=e.target.dataset.v;if(v)change(()=>S.pace=+v)};
 $('gen').onclick=()=>{hide();change(()=>S.stops=rondje(),true);
@@ -396,12 +400,13 @@ function read(h){const p=h.replace(/^#/,'').split('-');if(p[0]!=='r'||p.length<8
 const naam=k=>k==='here'?'mijn plek':k==='pin'&&S.pin?S.pin.n:isDest(k)?(k[0]==='l'?'lift ':'')+item(k).n:OP.find(o=>o[0]===k)[1],KL=['groen','blauw','rood','zwart'],EM=['\u{1F7E2}','\u{1F535}','\u{1F534}','\u26AB'];
 // voor het schema: korte tussenstukjes weg, zelfde piste achter elkaar samen
 function rows(){const o=[];for(const x of R.st){if(x.k==='p'&&(!x.ref||x.l<250||!x.ref.named)&&R.st.length>3)continue;const p=o.at(-1);if(p&&p.k==='p'&&x.k==='p'&&p.ref===x.ref){p.l+=x.l;p.c=Math.max(p.c,x.c);continue}o.push({...x})}return o}
-const kort=()=>['*Skiroute Val Cenis*',`${clock(0)} - ${clock(R.t)} (${dur(R.t)})`,`${km(R.ski)} skiën, ${R.nl} ${R.nl===1?'lift':'liften'}`,'',`Start: ${cap(naam(S.from))}`,...rows().map(x=>x.pause?`${clock(x.t)} \u2615 Pauze, 45 min`:x.k==='l'?`${clock(x.t)} \u{1F6A1} *${x.ref.n}*`:`${clock(x.t)} ${EM[Math.max(0,x.c)]} ${x.ref.n} (${km(x.l)})`),`${clock(R.t)} \u{1F3C1} ${cap(naam(S.to))}`].join('\n');
-function share(){$('wa').href='https://wa.me/?text='+encodeURIComponent(kort())}
+const kort=()=>['*Skiroute Val Cenis*',`${clock(0)} - ${clock(R.t)} (${dur(R.t)})`,`${km(R.ski)} skiën, ${R.nl} ${R.nl===1?'lift':'liften'}`,'',`Start: ${cap(naam(S.from))}`,...rows().map(x=>x.pause?`${clock(x.t)} \u2615 Pauze, 45 min`:x.k==='l'?`${clock(x.t)} \u{1F6A1} *${x.ref.n}*`:`${clock(x.t)} ${EM[Math.max(0,x.c)]} ${x.ref.n} (${km(x.l)})`),`${clock(R.t)} \u{1F3C1} ${eind()}`].join('\n');
+const eind=()=>isDest(S.to)&&S.to[0]==='g'?'Begin van '+naam(S.to):cap(naam(S.to));
+function share(){$('wa').href='https://wa.me/?text='+encodeURIComponent(kort());clearTimeout(fT);if(R.t)fT=setTimeout(()=>{if(!$('tabs').querySelector('[data-t=route][aria-selected=true]'))return;maakFoto().catch(()=>{})},250)}
 // plaatje
 let blob=null,dl=null;if(window.claude?.use)window.claude.use('downloads').then(d=>dl=d).catch(()=>{});
 async function draw(){const Rw=rows(),W=1080,top=250,mh=560,rh=78,H=top+mh+50+(Rw.length+1)*rh+70,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),C=['#16914a','#1463d6','#dc1f2e','#15181d'],F=(w,z)=>`${w} ${z}px "Barlow Semi Condensed","Arial Narrow",sans-serif`;
- try{await Promise.all([document.fonts.load(F(700,40)),document.fonts.load(F(600,40))])}catch{}
+ try{await Promise.race([Promise.all([document.fonts.load(F(700,40)),document.fonts.load(F(600,40))]),new Promise(k=>setTimeout(k,1500))])}catch{}
  const tx=(t,x,y,f,col,al='left')=>{g.font=f;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#ff7a28';g.fillRect(0,0,W,top);
  tx('Skiroute Val Cenis',50,72,F(600,42),'#171b21');tx(dur(R.t),50,172,F(700,96),'#171b21');tx(`${clock(0)} tot ${clock(R.t)}`,50,220,F(600,36),'#171b21');
@@ -418,23 +423,26 @@ async function draw(){const Rw=rows(),W=1080,top=250,mh=560,rh=78,H=top+mh+50+(R
   if(!q.end){g.beginPath();g.moveTo(210,y);g.lineTo(210,y+rh);g.lineWidth=q.k==='l'?6:12;g.setLineDash(q.k==='l'?[10,10]:[]);g.lineCap='butt';g.strokeStyle=cc;g.stroke();g.setLineDash([])}
   y+=rh});y=top+mh+72;
  all.forEach(q=>{const cc=q.k==='l'?'#5a3fa8':q.k==='p'?C[Math.max(0,q.c)]:q.end?'#ff7a28':'#7b8794';tx(clock(q.t),50,y+12,F(600,36),'#5b6672');g.fillStyle='#fff';g.beginPath();g.arc(210,y,28,0,7);g.fill();g.fillStyle=cc;g.beginPath();if(q.k==='l')g.rect(188,y-22,44,44);else g.arc(210,y,20,0,7);g.fill();if(q.k==='l')tx(String(++n),210,y+11,F(700,30),'#fff','center');
-  tx(q.end?'Klaar: '+naam(S.to):q.pause?'Pauze':q.ref.n,262,y+13,F(q.k==='l'||q.end?700:600,40),'#171b21');tx(q.end?'':q.pause?'45 min':q.k==='l'?'lift, '+dur(q.d):`${KL[Math.max(0,q.c)]}, ${km(q.l)}`,1030,y+12,F(600,34),'#5b6672','right');y+=rh});
- return new Promise(o=>c.toBlob(o,'image/png'))}
-// delen: foto, tekst of allebei
-let dtxt='',dnaam='';
-async function foto(b,maak,tekst,bestand){const oud=b.textContent;b.disabled=true;b.textContent='Bezig…';try{blob=await maak();dtxt=tekst;dnaam=bestand;$('pic').src=URL.createObjectURL(blob);$('dtx').textContent=tekst;$('dtx').hidden=$('dct').hidden=!tekst;$('dcp').hidden=!window.ClipboardItem;$('dt').textContent=small()?'Tik op Deel, of houd de foto ingedrukt.':'Deel, kopieer of bewaar de foto.';$('dlg').hidden=false;$('dlg').querySelector('.im').scrollTop=0;$('dx').focus()}finally{b.disabled=false;b.textContent=oud}
- if(self===top&&small())deel(true)}
-async function deel(stil){const fl=new File([blob],dnaam,{type:'image/png'}),wat={files:[fl],...(dtxt?{text:dtxt}:{})};
- if(dtxt)try{navigator.clipboard.writeText(dtxt).catch(()=>{})}catch{}
- try{if(navigator.canShare?.(wat)){await navigator.share(wat);if(dtxt)$('dt').textContent='Staat de tekst er niet bij? Plak hem dan: hij is gekopieerd.';else $('dlg').hidden=true;return}}catch(e){if(e.name==='AbortError'||stil)return}
- if(stil)return;
- try{if(dl){await dl.save({filename:dnaam,data:blob});$('dt').textContent='Foto bewaard. Kies hem nu in WhatsApp'+(dtxt?' en plak de tekst erbij.':'.');return}if(!window.claude){const a=document.createElement('a');a.href=$('pic').src;a.download=dnaam;a.click();$('dt').textContent='Foto bewaard.';return}}catch{}
- $('dt').textContent='Delen lukt hier niet. Houd de foto ingedrukt, of maak een schermafbeelding.'}
-$('img').onclick=()=>foto($('img'),draw,'','skiroute-val-cenis.png');$('imt').onclick=()=>foto($('imt'),draw,kort(),'skiroute-val-cenis.png');
+  tx(q.end?'Klaar: '+eind():q.pause?'Pauze':q.ref.n,262,y+13,F(q.k==='l'||q.end?700:600,40),'#171b21');tx(q.end?'':q.pause?'45 min':q.k==='l'?'lift, '+dur(q.d):`${KL[Math.max(0,q.c)]}, ${km(q.l)}`,1030,y+12,F(600,34),'#5b6672','right');y+=rh});
+ return new Promise(o=>c.toBlob(o,'image/jpeg',.9))}
+// delen: foto, tekst of allebei. De foto staat al klaar voordat je tikt: een iPhone opent het deelmenu alleen direct bij een tik.
+let dtxt='',klaar=null,bezig=null,fT=0;const FN='skiroute-val-cenis.jpg',sleutel=()=>kort()+S.kaart;
+function maakFoto(){const k=sleutel();if(klaar?.k===k)return Promise.resolve(klaar);if(bezig?.k===k)return bezig.p;const p=draw().then(b=>{if(!b)throw 0;const x={k,b,f:new File([b],FN,{type:'image/jpeg'})};if(sleutel()===k)klaar=x;return x}).finally(()=>{if(bezig?.p===p)bezig=null});bezig={k,p};return p}
+const kanDelen=d=>{try{return self===top&&!!navigator.canShare?.(d)}catch{return false}};
+function venster(x,t,m){blob=x.b;dtxt=t;URL.revokeObjectURL($('pic').src);$('pic').src=URL.createObjectURL(blob);$('dtx').textContent=t;$('dtx').hidden=$('dct').hidden=!t;$('dcp').hidden=!window.ClipboardItem;$('dsv').textContent=kanDelen({files:[x.f]})?'Deel':'Bewaar foto';$('dt').textContent=m||(kanDelen({files:[x.f]})?'De foto staat klaar. Tik op Deel.':'Houd de foto ingedrukt om hem te delen of te bewaren.');$('dlg').hidden=false;$('dlg').querySelector('.im').scrollTop=0;$('dx').focus()}
+let open_=false;
+function menu(x,t){if(open_)return;const d={files:[x.f],...(t?{text:t}:{})};if(!kanDelen(d))return venster(x,t);open_=true;
+ navigator.share(d).then(()=>{$('dlg').hidden=true;if(t)venster(x,t,'Staat de tekst er niet bij? Tik op Kopieer tekst en plak hem in WhatsApp.')},e=>{if(e.name!=='AbortError')venster(x,t,'Het deelmenu ging niet open. Tik op Deel, of houd de foto ingedrukt.')}).finally(()=>open_=false)}
+function deelRoute(b,met){const t=met?kort():'';if(klaar?.k===sleutel())return menu(klaar,t);const oud=b.textContent;b.disabled=true;b.textContent='Bezig…';
+ maakFoto().then(x=>venster(x,t),()=>melding('De foto maken lukte niet. Probeer het nog eens, of deel de tekst.')).finally(()=>{b.disabled=false;b.textContent=oud})}
+const melding=t=>{$('toast').innerHTML='<div></div><button aria-label="Sluiten">×</button>';$('toast').firstChild.textContent=t;$('toast').hidden=false;$('toast').lastChild.onclick=()=>$('toast').hidden=true};
+$('img').onclick=()=>deelRoute($('img'),false);$('imt').onclick=()=>deelRoute($('imt'),true);
 $('dx').onclick=()=>$('dlg').hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').hidden=true});
-$('dsv').onclick=()=>deel();
+$('dsv').onclick=async()=>{const f=new File([blob],FN,{type:'image/jpeg'});if(kanDelen({files:[f]}))return menu({b:blob,f},dtxt);
+ try{if(dl){await dl.save({filename:FN,data:blob});$('dt').textContent='Foto bewaard. Kies hem nu in WhatsApp'+(dtxt?' en plak de tekst erbij.':'.');return}if(!window.claude){const a=document.createElement('a');a.href=$('pic').src;a.download=FN;a.click();$('dt').textContent='Foto bewaard.';return}}catch{}
+ $('dt').textContent='Bewaren lukt hier niet. Houd de foto ingedrukt, of maak een schermafbeelding.'};
 $('dct').onclick=async()=>{try{await navigator.clipboard.writeText(dtxt);$('dt').textContent='Tekst gekopieerd.'}catch{$('dt').textContent='Kopiëren lukt hier niet. Houd de tekst ingedrukt.'}};
-$('dcp').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('dt').textContent='Gekopieerd. Plak het in WhatsApp.'}catch{$('dt').textContent='Kopiëren lukt hier niet. Houd de foto ingedrukt, of gebruik Deel.'}};
+$('dcp').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':createImageBitmap(blob).then(i=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);return new Promise(k=>c.toBlob(k,'image/png'))})})]);$('dt').textContent='Gekopieerd. Plak het in WhatsApp.'}catch{$('dt').textContent='Kopiëren lukt hier niet. Houd de foto ingedrukt, of gebruik Deel.'}};
 const LAST='valcenis-planner-link';
 let auto=false;function fromHash(){const h=location.hash;if(h.startsWith('#pin-')){const p=readPin(h.slice(1));if(!p)return false;S.pin=p;if(self===top){auto=true;try{history.replaceState(null,'',location.pathname+location.search)}catch{}return true}try{auto=localStorage.getItem(LAST)!==h;localStorage.setItem(LAST,h)}catch{auto=true}return true}
  const o=read(h);if(!o)return false;try{if(localStorage.getItem(LAST)===h)return false;localStorage.setItem(LAST,h)}catch{}load(o);return true}
