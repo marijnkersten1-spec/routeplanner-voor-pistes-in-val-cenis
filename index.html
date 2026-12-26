@@ -260,10 +260,10 @@ function labels(){
  for(const[n,i]of[['Lanslebourg',0],['Lanslevillard',1],['Termignon',5]]){const v=D.V[PL[i][1]];put(v[0]+(i===5?-30*k:0),v[1]+36*k,n,'#15181d','vil',20)}
  if(S.kaart==='sat')put(1992,-1483,'Lac du Mont-Cenis','#1c6784','lake',15);
  else{put(D.P.lake[0],D.P.lake[1],'Lac du Mont-Cenis','#1c5f84','lake',14);for(const[n,h,x,y]of D.P.pk)put(x,y-10*k,n+' '+h+' m','#12335c','peak',14)}
- const ls=[...G.filter(g=>g.named&&g.run.length).map(g=>{const a=g.run.filter(a=>a.t==='p');return{on:a.some(x=>on.has(x)),len:g.len,p:mid(a.flatMap(pts)),n:g.n,f:col(g.c),g}}),...L.filter(l=>l.k!=='magic_carpet').map(l=>({on:on.has(pa['l'+l.i]),len:l.len*1.2,p:mid([D.V[l.u],D.V[l.v]]),n:l.n,f:'#5a3fa8'}))].sort((a,b)=>b.on-a.on||b.len-a.len);
+ const ls=[...G.filter(g=>g.named&&g.run.length).map(g=>{const q=[...on].filter(x=>x.t==='p'&&x.g===g.i),a=q.length?q:g.run.filter(a=>a.t==='p');return{on:q.length>0,len:g.len,p:mid(a.flatMap(pts)),n:g.n,f:col(g.c),g}}),...L.filter(l=>l.k!=='magic_carpet').map(l=>({on:on.has(pa['l'+l.i])||on.has(pa['l'+l.i+'r']),len:l.len*1.2,p:mid([D.V[l.u],D.V[l.v]]),n:l.n,f:'#5a3fa8'}))].sort((a,b)=>b.on-a.on||b.len-a.len);
  for(const l of ls){if(!l.g||!(l.on||!$('map').classList.contains('only')))continue;const sx=(l.p[0]-view.x)/k,sy=(l.p[1]-view.y)/k,b=[sx-12,sy-12,sx+12,sy+12],off=isOff(gKey(l.g));if(sx<0||sy<0||sx>box.width||sy>box.height||used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))continue;used.push(b);o.push(`<g data-nr="${l.g.nr}" transform="translate(${l.p[0]} ${l.p[1]}) scale(${k})"><circle r="12" fill="${l.f}" stroke="#fff" stroke-width="2"/><text class="pn" y="5.2">${l.g.nr}</text>${off?'<path d="M-11 11L11-11" stroke="#fff" stroke-width="5"/><path d="M-12 12L12-12" stroke="#dc1f2e" stroke-width="3"/>':''}</g>`)}
  for(const l of ls)if(l.on||(!$('map').classList.contains('only')&&l.len/k>95))put(l.p[0],l.p[1]-(l.g?19:12)*k,l.n,l.f);
- for(const l of L)if(isOff(l.key)&&l.k!=='magic_carpet'){const m=mid([D.V[l.u],D.V[l.v]]);o.push(`<g transform="translate(${m[0]} ${m[1]}) scale(${k})"><circle r="10" fill="#dc1f2e" stroke="#fff" stroke-width="2"/><path d="M-4-4L4 4M4-4L-4 4" stroke="#fff" stroke-width="2.5"/></g>`)}
+ if(!$('map').classList.contains('only'))for(const l of L)if(isOff(l.key)&&l.k!=='magic_carpet'){const m=mid([D.V[l.u],D.V[l.v]]);o.push(`<g transform="translate(${m[0]} ${m[1]}) scale(${k})"><circle r="10" fill="#dc1f2e" stroke="#fff" stroke-width="2"/><path d="M-4-4L4 4M4-4L-4 4" stroke="#fff" stroke-width="2.5"/></g>`)}
  $('hint').hidden=!!S.pin||!$('card').hidden||!!pick;if(S.pin){const h=ptAt(S.pin,SET[S.kaart]);o.push(`<g data-pin="1" style="cursor:pointer" transform="translate(${h[0]} ${h[1]}) scale(${k})"><circle cy="-24" r="26" fill="transparent"/><path d="M0 0C-5-11-15-17-15-28A15 15 0 0 1 15-28C15-17 5-11 0 0Z" style="fill:#e0156b" stroke="#fff" stroke-width="2.5"/><circle cy="-28" r="5.5" fill="#fff"/><text y="-50" fill="#b00d52">${esc(S.pin.n)}</text></g>`)}
  if(S.here){const h=herePt();o.push(`<g transform="translate(${h[0]} ${h[1]}) scale(${k})"><circle r="18" fill="#1463d6" opacity=".25"/><circle r="9" fill="#1463d6" stroke="#fff" stroke-width="3"/><text y="-16" fill="#1463d6">Jij</text></g>`)}
  $('lab').innerHTML=o.join('')}
@@ -271,12 +271,14 @@ let raf=0;const wide=()=>{const b=$('svg').getBoundingClientRect();return D.w*1.
 function setView(v){const b=$('svg').getBoundingClientRect();if(!b.width)return;const r=b.height/b.width,w=Math.max(500,Math.min(v.w,wide())),h=w*r,p=pad()/b.width*w/2,cl=(c,m)=>Math.max(0,Math.min(m,c));
  view={w,h,x:cl(v.x+v.w/2-p,D.w)+p-w/2,y:(S.kaart==='sat'?cl(v.y+v.h/2,D.h):Math.max(-900,Math.min(D.h,v.y+v.h/2)))-h/2};
  $('svg').setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);if(!raf)raf=requestAnimationFrame(()=>{raf=0;labels()})}
-function fit(arcs){let p=arcs.flatMap(pts);if(!p.length)p=[[0,0],[D.w,D.h]];const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),b=$('svg').getBoundingClientRect(),x=Math.min(...X),y=Math.min(...Y),W=Math.max(...X)-x,H=Math.max(...Y)-y,uw=b.width-pad()-(small()?50:110),uh=b.height-(small()?130:170),k=Math.max(W/uw,H/uh,1.2),w=k*b.width,h=k*b.height;
- setView({x:x+W/2+pad()*k/2-w/2,y:y+H/2-h/2-(small()?6:0)*k-(S.kaart==='sat'?0:h*(small()?.05:.13)),w,h})}
+function fit(arcs){let p=arcs.flatMap(pts);if(!p.length)p=[[0,0],[D.w,D.h]];const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),b=$('svg').getBoundingClientRect(),x=Math.min(...X),y=Math.min(...Y),W=Math.max(...X)-x,H=Math.max(...Y)-y,uw=b.width-pad()-(small()?50:110),pb=$('pick').hidden||!small()?0:Math.max(0,$('pick').getBoundingClientRect().bottom-b.top-40),uh=Math.max(90,b.height-pb-(pb?185:small()?130:170)),k=Math.max(W/uw,H/uh,1.2),w=k*b.width,h=k*b.height;
+ setView({x:x+W/2+pad()*k/2-w/2,y:y+H/2-h/2-(small()?6:0)*k-(pb?(pb/2-28)*k:S.kaart==='sat'?0:h*(small()?.05:.13)),w,h})}
 const all=()=>R.seq.filter(x=>x.a).map(x=>x.a);
 const zoomAt=(f,cx,cy)=>{const b=$('svg').getBoundingClientRect(),px=cx===undefined?(b.width-pad())/2/b.width:(cx-b.left)/b.width,py=cy===undefined?.5:(cy-b.top)/b.height;const w=Math.max(500,Math.min(view.w*f,wide()));f=w/view.w;setView({x:view.x+px*view.w*(1-f),y:view.y+py*view.h*(1-f),w,h:view.h*f})};
 $('zi').onclick=()=>zoomAt(.65);$('zo').onclick=()=>zoomAt(1.5);$('zf').onclick=()=>fit(all());
-$('mode').onclick=()=>{const o=$('map').classList.toggle('only');$('mode').setAttribute('aria-pressed',o);$('mode').textContent=o?'Toon alle pistes':'Alleen mijn route';labels()};
+// alleen de route op de kaart; bij een speld gaat dat vanzelf aan (en weer uit bij een andere route)
+let zelfAan=false;const alleenRoute=o=>{$('map').classList.toggle('only',o);$('mode').setAttribute('aria-pressed',o);$('mode').textContent=o?'Toon alle pistes':'Alleen mijn route';labels()};
+$('mode').onclick=()=>{zelfAan=false;alleenRoute(!$('map').classList.contains('only'))};
 $('zb').onclick=()=>{const o=document.body.classList.toggle('big');$('zb').setAttribute('aria-pressed',o);$('zb').setAttribute('aria-label',o?'Kaart verkleinen':'Kaart vergroten');$('zb').title=$('zb').getAttribute('aria-label');requestAnimationFrame(()=>fit(all()))};
 $('svg').addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.005),e.clientX,e.clientY)},{passive:false});
 const pt=new Map;let moved=0,lpT=0,lp=false;
@@ -294,7 +296,7 @@ const segs=set=>[...D.E.map((e,r)=>['p',r,set.E[r]]),...L.map((l,r)=>['l',r,[...
 function near(x,y,set,only,extra){let b=null;for(const[t,r,c]of segs(set)){if(only&&t!==only)continue;let T=0,at=0,bd=1/0;for(let i=2;i<c.length;i+=2){const ax=c[i-2],ay=c[i-1],dx=c[i]-ax,dy=c[i+1]-ay,l=Math.hypot(dx,dy)||1e-6,q=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(l*l))),d=Math.hypot(x-ax-q*dx,y-ay-q*dy);if(d<bd){bd=d;at=T+q*l}T+=l}if(extra)bd+=extra(t,r);if(!b||bd<b.d)b={t,r,f:at/(T||1),d:bd}}return b}
 // wat bedoel je met deze tik: eerst het nummer onder je vinger, anders de lijn die er het dichtst bij ligt
 function raak(cx,cy){let b=null;for(const g of document.querySelectorAll('[data-nr]')){const q=g.querySelector('circle').getBoundingClientRect(),d=Math.hypot(cx-q.x-q.width/2,cy-q.y-q.height/2);if(d<17&&(!b||d<b.d))b={d,k:gKey(byNr[g.dataset.nr-1])}}if(b)return b.k;
- const m=$('svg').getScreenCTM().inverse(),q=new DOMPoint(cx,cy).matrixTransform(m),px=Math.hypot(m.a,m.b),n=near(q.x,q.y,SET[S.kaart],null,(t,r)=>(t==='p'&&!G[D.E[r][3]].named?7*px:0));return n&&n.d<18*px?(n.t==='l'?L[n.r].key:gKey(G[D.E[n.r][3]])):null}
+ const op=$('map').classList.contains('only')&&new Set(R.seq.filter(x=>x.a).map(x=>x.a.t+x.a.r)),m=$('svg').getScreenCTM().inverse(),q=new DOMPoint(cx,cy).matrixTransform(m),px=Math.hypot(m.a,m.b),n=near(q.x,q.y,SET[S.kaart],null,(t,r)=>(op&&!op.has(t+r)?1e9:t==='p'&&!G[D.E[r][3]].named?7*px:0));return n&&n.d<18*px?(n.t==='l'?L[n.r].key:gKey(G[D.E[n.r][3]])):null}
 const herePt=()=>ptAt(S.here,SET[S.kaart]);
 function ptAt(h,set){const c=h.t==='l'?[...set.V[L[h.r].u],...set.V[L[h.r].v]]:set.E[h.r];let T=0;for(let i=2;i<c.length;i+=2)T+=Math.hypot(c[i]-c[i-2],c[i+1]-c[i-1]);let q=h.f*T;for(let i=2;i<c.length;i+=2){const l=Math.hypot(c[i]-c[i-2],c[i+1]-c[i-1]);if(q<=l)return[c[i-2]+(c[i]-c[i-2])*q/(l||1),c[i-1]+(c[i+1]-c[i-1])*q/(l||1)];q-=l}return c.slice(-2)}
 const say=(t,k)=>{const e=$('pick');e.hidden=!t;e.textContent=t||'';if(t&&k){const a=document.createElement(k.url?'a':'button');a.textContent=k.t;a.className='pk';if(k.url){a.href=k.url;a.target='_blank';a.rel='noopener'}else a.onclick=ev=>{ev.stopPropagation();k.f()};e.append(a)}if(t){const x=document.createElement('button');x.className='px';x.textContent='×';x.setAttribute('aria-label','Sluiten');x.onclick=()=>{stopGps();pend=false;pickOn(false);say('')};e.append(x)}},pickOn=v=>{pick=v;if(v&&small()&&lvl)sheet(0);$('map').classList.toggle('picking',v);if(!v)say('')};
@@ -314,13 +316,14 @@ function pinCard(){sel=null;drawRoute();if(small()&&lvl)sheet(0);const u=()=>$('
  $('cx').onclick=()=>{hide();render()};$('pr').onclick=goPin;$('pm').onclick=placePin;$('px').onclick=()=>{hide();change(()=>{if(S.to==='pin')S.to='v0';S.pin=null})}}
 function setPin(q){const n=near(q.x,q.y,SET[S.kaart],'p');S.pin={r:n.r,f:Math.round(n.f*1295)/1295,n:S.pin?S.pin.n:'Lunch'};if(S.to==='pin')go(false);else{save();labels()}}
 function placePin(){hide();stopGps();pend=false;pickOn('pin');say('Tik op de kaart waar de speld moet komen.')}
-function toPin(){hide();change(()=>{S.stops=[];S.from='here';S.to='pin';S.t0=hhmm(nowMin());S.fac=1},true);tab('route');if(small())sheet(1)}
+function toPin(){hide();change(()=>{S.stops=[];S.from='here';S.to='pin';S.t0=hhmm(nowMin());S.fac=1},true);toonPin()}
+function toonPin(){if(R.t){zelfAan=true;alleenRoute(true)}tab('route');if(small())sheet(1)}
 // meteen een route laten zien, en zodra je plek bekend is begint hij daar
-function goPin(){hide();if(S.here&&Date.now()-S.here.at<3e5)return toPin();change(()=>{S.stops=[];S.from=S.here?'here':'v0';S.to='pin';S.t0=hhmm(nowMin());S.fac=1},true);tab('route');if(small())sheet(1);pend=true;locate()}
+function goPin(){hide();if(S.here&&Date.now()-S.here.at<3e5)return toPin();change(()=>{S.stops=[];S.from=S.here?'here':'v0';S.to='pin';S.t0=hhmm(nowMin());S.fac=1},true);toonPin();pend=true;locate()}
 $('spz').onclick=()=>{if(small())sheet(1);placePin()};
 $('gc').onclick=()=>{const p=readPin($('code').value);$('ce').textContent=p?'':'Deze link klopt niet. Plak het hele bericht.';if(p){$('code').value='';S.pin=p;save();goPin()}};
 let gps=null;const stopGps=()=>{if(gps!==null){navigator.geolocation.clearWatch(gps);gps=null}};
-const manual=(t,k)=>{stopGps();pickOn(true);say(t+(pend?` Dit is de route vanaf ${naam(S.from)}. Tik op de kaart waar je bent, dan begint hij daar.`:' Tik op de kaart waar je nu bent.'),k)};
+const manual=(t,k)=>{stopGps();pickOn(true);say(t+(pend?` Dit is de route vanaf ${naam(S.from)}. Tik op de kaart waar je bent, dan begint hij daar.`:' Tik op de kaart waar je nu bent.'),k);if(pend&&R.t)requestAnimationFrame(()=>fit(all()))};
 const opnieuw={t:'Probeer gps opnieuw',f:()=>{const q=pend;pickOn(false);pend=q;locate()}},metGps=()=>({t:'Open de app met gps',url:URL0+(S.pin&&pend?`#pin-${pinCode()}-${slug(S.pin.n)||'speld'}`:'')});
 // Een iPhone opent links altijd in Safari, nooit in de app op het beginscherm. Daarom: kopieer hier, plak daar.
 const isApp=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches,iosWeb=navigator.standalone===false&&self===top;document.body.classList.toggle('app',isApp);
@@ -352,7 +355,7 @@ function locate(){hide();stopGps();const inC=self!==top;if(noGps||!navigator.geo
 $('vn').lastChild.onclick=()=>{if(small())sheet(0);pend=false;pickOn(false);locate()};
 $('loc').onclick=()=>{if(pick==='pin')pend=false;const q=pend;pickOn(false);pend=q;locate()};
 $('svg').addEventListener('click',e=>{if(lp){lp=false;return}if(moved>6)return;if(pick){if(pick!=='pin')stopGps();const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('svg').getScreenCTM().inverse()),w=pick;pickOn(false);if(w==='pin'){setPin(q);return pinCard()}return setHere(near(q.x,q.y,SET[S.kaart]))}
- if(e.target.closest('[data-pin]'))return pinCard();const k=raak(e.clientX,e.clientY)||e.target.dataset?.k;k?card(k):hide()});
+ if(e.target.closest('[data-pin]'))return pinCard();const k=raak(e.clientX,e.clientY)||(!$('map').classList.contains('only')&&e.target.dataset?.k);k?card(k):hide()});
 const km=m=>(m/1000).toFixed(1).replace('.',',')+' km',cap=s=>s[0].toUpperCase()+s.slice(1);
 const info=k=>{const x=item(k);return k[0]==='g'?`${x.c<0?'Verbinding':cap(CN[x.c])+' piste'}${x.mx>x.c&&x.c>=0?`, deels ${['groen','blauw','rood','zwart'][x.mx]}`:''}, ${km(x.len)}, ${Math.max(0,x.drop)} m dalen`:`${KN[x.k]}, ${x.m<1?'1':String(x.m).replace('.',',')} min, ${Math.max(0,D.V[x.v][2]-D.V[x.u][2])} m omhoog`};
 function hide(){sel=null;$('card').hidden=true;drawRoute()}
@@ -369,7 +372,7 @@ function list(){$('empty').hidden=S.stops.length>0;
 $('stops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;change(()=>{if(a==='x')S.stops.splice(i,1);else{const j=a==='u'?i-1:i+1;[S.stops[i],S.stops[j]]=[S.stops[j],S.stops[i]]}})};
 const verb=s=>s.pause?'Pauze':!s.ref?'Korte doorsteek':s.ref.n+(s.dn?', naar beneden':'');
 const det=s=>s.pause?'45 min':s.k==='l'?`${KN[s.ref.k]}, ${dur(s.d)} met wachten`:`${km(s.l)}, ${Math.max(0,Math.round(s.drop))} m dalen, ${dur(s.d)}`;
-let lvl=1;function render(){const no=!R.t;document.body.classList.toggle('leeg',no);if(no&&$('map').classList.contains('only'))$('mode').click();
+let lvl=1;function render(){const no=!R.t;document.body.classList.toggle('leeg',no);if($('map').classList.contains('only')&&(no||zelfAan&&S.to!=='pin')){zelfAan=false;alleenRoute(false)}
  $('back').hidden=!(no&&prev);if(!no)prev=null;
  $('sum').innerHTML=no?'<div class="nog"><span class="num">Waar wil je heen?</span>Tik een piste of lift aan, of maak een rondje</div>':[[dur(R.t),'tot '+clock(R.t)],[km(R.ski),'skiën'],[Math.round(R.down).toLocaleString('nl-NL')+' m','dalen'],[R.nl,R.nl===1?'lift':'liften']].map(([a,b])=>`<div><span class="num">${a}</span>${b}</div>`).join('');
  const w=[];if(R.bad.length)w.push('Nu niet bereikbaar, want onderweg is iets dicht: '+R.bad.map(esc).join(', ')+'.');
