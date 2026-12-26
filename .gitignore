@@ -1,0 +1,8 @@
+*.npy
+*.npz
+*.tif
+*.png
+node_modules/
+__pycache__/
+.env*
+src/relief*.webp

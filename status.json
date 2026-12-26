@@ -1,0 +1,388 @@
+{
+"fetched": "2026-12-26T20:26:08+00:00",
+"updated": "26 Dec, 18:17",
+"lifts": [
+{
+"n": "Turra",
+"s": "night"
+},
+{
+"n": "Grand Coin",
+"s": "night"
+},
+{
+"n": "Plan des Champs",
+"s": "closed"
+},
+{
+"n": "Pont Noir",
+"s": "unknown"
+},
+{
+"n": "Saint Pierre",
+"s": "night"
+},
+{
+"n": "Fema",
+"s": "night"
+},
+{
+"n": "Essarts",
+"s": "night"
+},
+{
+"n": "Terres Grasses",
+"s": "night"
+},
+{
+"n": "Mont Cenis",
+"s": "night"
+},
+{
+"n": "Buffa",
+"s": "unknown"
+},
+{
+"n": "Madeleine",
+"s": "unknown"
+},
+{
+"n": "Sablons",
+"s": "night"
+},
+{
+"n": "Pré Novel",
+"s": "night"
+},
+{
+"n": "Plan Cardinal",
+"s": "night"
+},
+{
+"n": "Met",
+"s": "night"
+},
+{
+"n": "Pont des Chèvres",
+"s": "night"
+},
+{
+"n": "Arcelle",
+"s": "night"
+},
+{
+"n": "Arcellins",
+"s": "night"
+},
+{
+"n": "Colomba",
+"s": "night"
+},
+{
+"n": "Ramasse",
+"s": "night"
+},
+{
+"n": "Solert",
+"s": "night"
+},
+{
+"n": "Val Cenis le Haut",
+"s": "night"
+},
+{
+"n": "Vieux Moulin",
+"s": "night"
+},
+{
+"n": "Girarde",
+"s": "night"
+},
+{
+"n": "Roches Blanches",
+"s": "night"
+},
+{
+"n": "Sources",
+"s": "night"
+},
+{
+"n": "Marmottons",
+"s": "night"
+},
+{
+"n": "Tannes",
+"s": "night"
+}
+],
+"runs": [
+{
+"n": "Aumone",
+"s": "open"
+},
+{
+"n": "Buffa",
+"s": "closed"
+},
+{
+"n": "Clot",
+"s": "open"
+},
+{
+"n": "Escargot",
+"s": "open"
+},
+{
+"n": "Hermine",
+"s": "open"
+},
+{
+"n": "Mollard",
+"s": "open"
+},
+{
+"n": "Pont Noir",
+"s": "open"
+},
+{
+"n": "Pré Novel",
+"s": "closed"
+},
+{
+"n": "Terres Grasses",
+"s": "open"
+},
+{
+"n": "Villeneuve",
+"s": "closed"
+},
+{
+"n": "Alpages",
+"s": "open"
+},
+{
+"n": "Chamois",
+"s": "open"
+},
+{
+"n": "Côte des Essarts",
+"s": "closed"
+},
+{
+"n": "Cupules",
+"s": "open"
+},
+{
+"n": "Familiale",
+"s": "open"
+},
+{
+"n": "Madeleine",
+"s": "open"
+},
+{
+"n": "Mont Cenis",
+"s": "open"
+},
+{
+"n": "Nunda",
+"s": "open"
+},
+{
+"n": "Québecoise",
+"s": "open"
+},
+{
+"n": "Rhodos",
+"s": "open"
+},
+{
+"n": "Tétras",
+"s": "open"
+},
+{
+"n": "Arcellins",
+"s": "closed"
+},
+{
+"n": "Bec Rouge",
+"s": "open"
+},
+{
+"n": "Ecureuil",
+"s": "open"
+},
+{
+"n": "Essarts",
+"s": "closed"
+},
+{
+"n": "Fema",
+"s": "open"
+},
+{
+"n": "Fort",
+"s": "closed"
+},
+{
+"n": "Goulet",
+"s": "closed"
+},
+{
+"n": "Met",
+"s": "open"
+},
+{
+"n": "Saint Genix",
+"s": "open"
+},
+{
+"n": "Lagopède",
+"s": "open"
+},
+{
+"n": "Napoléon",
+"s": "closed"
+},
+{
+"n": "Ouillon",
+"s": "open"
+},
+{
+"n": "Ramasse",
+"s": "open"
+},
+{
+"n": "Sablons",
+"s": "open"
+},
+{
+"n": "Tomba",
+"s": "open"
+},
+{
+"n": "Vers la Berche",
+"s": "open"
+},
+{
+"n": "Stade",
+"s": "open"
+},
+{
+"n": "Berche",
+"s": "open"
+},
+{
+"n": "Michèle Jacot",
+"s": "open"
+},
+{
+"n": "Moraine",
+"s": "closed"
+},
+{
+"n": "Vers le Mont Cenis",
+"s": "closed"
+},
+{
+"n": "Petits Loups",
+"s": "open"
+},
+{
+"n": "Termignon",
+"s": "closed"
+},
+{
+"n": "Lac",
+"s": "open"
+},
+{
+"n": "Flambeau",
+"s": "open"
+},
+{
+"n": "Haut Forestière",
+"s": "open"
+},
+{
+"n": "Girarde",
+"s": "open"
+},
+{
+"n": "Marmottons",
+"s": "open"
+},
+{
+"n": "Miaille",
+"s": "closed"
+},
+{
+"n": "Sanglier",
+"s": "open"
+},
+{
+"n": "Traverse",
+"s": "closed"
+},
+{
+"n": "Bois des Coqs",
+"s": "open"
+},
+{
+"n": "Grand Coin",
+"s": "open"
+},
+{
+"n": "Grande Combe",
+"s": "open"
+},
+{
+"n": "Petite Combe",
+"s": "open"
+},
+{
+"n": "Ancolie",
+"s": "open"
+},
+{
+"n": "Cugne",
+"s": "open"
+},
+{
+"n": "Blanchot",
+"s": "open"
+},
+{
+"n": "Arcelle",
+"s": "open"
+},
+{
+"n": "Relais",
+"s": "open"
+},
+{
+"n": "Marmotte",
+"s": "closed"
+},
+{
+"n": "Cembros",
+"s": "open"
+},
+{
+"n": "Aigle",
+"s": "closed"
+},
+{
+"n": "Solert Bas",
+"s": "open"
+},
+{
+"n": "Solert Haut",
+"s": "open"
+},
+{
+"n": "Bas Forestière",
+"s": "open"
+}
+]
+}
