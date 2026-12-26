@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const f='file://'+require('path').resolve(__dirname,'../index.html');await Promise.all([['d',1280,800],['m',390,844]].map(async([n,w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:n=='m'});const p=await c.newPage();const ok=(t,v)=>console.log(n,v?'ok  ':'FOUT',t);p.on('pageerror',e=>ok('script '+e.message,false));
 await p.goto(f,{waitUntil:'domcontentloaded'});await p.waitForTimeout(700);await p.screenshot({path:require('os').tmpdir()+'/'+n+'.png'});
 p.setDefaultTimeout(4000);const low=async()=>{if(n=='m'){await p.evaluate(()=>{if(panel.dataset.l==='2')grip.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))});await p.waitForTimeout(400)}};const T=()=>p.evaluate(()=>sum.textContent),N=()=>p.evaluate(()=>stops.children.length);
-for(const g of['pano','sat']){await low();await p.click(`[data-g=${g}]`);await p.click('#clr').catch(()=>{});await p.waitForTimeout(150);
+for(const g of['pano','sat']){await low();await p.click(`[data-g=${g}]`);await p.evaluate(()=>clr.click());await p.waitForTimeout(150);
  await low();for(let i=0;i<3;i++)await p.evaluate(()=>zo.click());await p.waitForTimeout(150);
  const r=await p.evaluate(()=>{const R=[...document.querySelectorAll('.hit')],m=svg.getScreenCTM(),ui=[];let hit=0,tot=0,first=null;for(const e of R){const q=e.getPointAtLength(e.getTotalLength()/2),s=new DOMPoint(q.x,q.y).matrixTransform(m),t=document.elementFromPoint(s.x,s.y);if(!t||!svg.contains(t))continue;tot++;if(t.classList.contains('hit')){hit++;if(e.dataset.k[0]==='g'&&!first&&t===e)first=[s.x,s.y]}}return{hit,tot,all:R.length,first}});
  ok(`${g}: ${r.hit}/${r.tot} zichtbare lijnen aanklikbaar (van ${r.all})`,r.hit===r.tot&&r.first);
