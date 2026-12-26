@@ -46,4 +46,9 @@ s=json.dumps(D,ensure_ascii=False,separators=(',',':'));print(len(s))
 t=open('app.html').read() if __import__('os').path.exists('app.html') else ''
 if t:
     t=t.replace('__PANO__','data:image/webp;base64,'+base64.b64encode(open('pano.webp','rb').read()).decode()).replace('/*DATA*/null',s).replace('__RELIEF__','data:image/webp;base64,'+base64.b64encode(open('sat.webp','rb').read()).decode())
-    open('../index.html','w').write(t);print('html',len(t))
+    open('../claude.html','w').write(t.replace('<!--WEB-->\n',''))
+    web='''<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Val Cenis"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff7a28"><meta name="description" content="Plan je skiroute over de pistes en liften van Val Cenis.">'''
+    t=t.replace('<!--WEB-->',web);open('../index.html','w').write(t);print('html',len(t))

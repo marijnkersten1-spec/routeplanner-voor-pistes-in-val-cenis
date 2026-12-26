@@ -9,7 +9,10 @@ De app is één bestand, `index.html`. Zet hem online met GitHub Pages (Settings
 - `status.json`: laatste stand van liften en pistes. `python3 status.py` haalt een nieuwe op.
 - `src/app.html`: de broncode van de app. Na een wijziging: `cd src && python3 emit.py` (vereist `networkx`).
 - `src/build.py`, `q.py`, `far.py`, `sat.py`, `satimg.py`, `pano.py`: maken het pistenetwerk en de kaartbeelden. De zware ruwe hoogte- en satellietdata staan niet in deze map.
-- `tests/`: Playwright-tests, bijvoorbeeld `node tests/klikken.js`.
+- `tests/`: Playwright-tests. `node tests/alles.js` draait ze allemaal.
+- `sw.js`, `manifest.webmanifest`: de app werkt ook zonder bereik en kan op je beginscherm.
+- `.github/workflows/status.yml`: haalt in het seizoen overdag elk half uur de stand op en zet die in de tak `status`.
+- `.github/workflows/controle.yml`: bouwt en test alles bij elke wijziging en elke ochtend.
 
 ## Goed om te weten
 - Tijden zijn schattingen. Volg altijd de borden en de pistedienst.

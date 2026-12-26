@@ -1,0 +1,27 @@
+name: Alles controleren
+# Bouwt de app opnieuw en test hem in een echte browser, bij elke wijziging en elke ochtend in het seizoen.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '20 5 * 12,1-4 *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Is index.html gelijk aan de broncode?
+        run: pip install -q networkx==3.7 numpy && cd src && python3 emit.py && git diff --exit-code --stat ../index.html
+      - name: Is de statusbron leesbaar?
+        run: cd "$(mktemp -d)" && (python3 "$GITHUB_WORKSPACE/status.py" || (sleep 45 && python3 "$GITHUB_WORKSPACE/status.py"))
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tests/alles.js

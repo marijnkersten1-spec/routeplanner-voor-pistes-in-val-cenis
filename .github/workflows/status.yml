@@ -1,0 +1,30 @@
+name: Liften en pistes bijwerken
+# Haalt in het seizoen overdag elk half uur de stand op en zet die in de tak "status".
+on:
+  schedule:
+    - cron: '7,37 6-16 * 12,1-4 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [status.py, .github/workflows/status.yml]
+permissions:
+  contents: write
+concurrency:
+  group: status
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 status.py || (sleep 45 && python3 status.py)
+      - name: Opslaan in de tak status
+        run: |
+          mkdir uit && cp status.json uit/ && cd uit
+          git init -q -b status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json && git commit -qm "Stand van liften en pistes"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -qf "https://github.com/${{ github.repository }}.git" status
+        env:
+          TOKEN: ${{ github.token }}
