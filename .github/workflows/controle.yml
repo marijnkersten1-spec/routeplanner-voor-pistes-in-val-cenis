@@ -21,6 +21,7 @@ jobs:
         with: {node-version: '22'}
       - name: Is index.html gelijk aan de broncode?
         run: pip install -q networkx==3.7 numpy shapely==2.2.0 && cd src && python3 emit.py && git diff --exit-code --stat ../index.html
+      - run: python3 tests/status_test.py
       - name: Is de statusbron leesbaar?
         run: cd "$(mktemp -d)" && (python3 "$GITHUB_WORKSPACE/status.py" || (sleep 45 && python3 "$GITHUB_WORKSPACE/status.py"))
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit

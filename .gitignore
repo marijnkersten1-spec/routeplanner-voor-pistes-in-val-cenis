@@ -8,3 +8,5 @@ __pycache__/
 src/relief*.webp
 claude.html
 !icon-*.png
+vorige.json
+__pycache__/

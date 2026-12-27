@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Vorige stand erbij
+        run: git fetch -q --depth 1 origin status && git show FETCH_HEAD:status.json > vorige.json || rm -f vorige.json
       - run: python3 status.py || (sleep 45 && python3 status.py)
       - name: Opslaan in de tak status
         run: |
