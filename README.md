@@ -11,7 +11,7 @@ De app is één bestand, `index.html`. Zet hem online met GitHub Pages (Settings
 - `src/build.py`, `q.py`, `far.py`, `sat.py`, `satimg.py`, `pano.py`: maken het pistenetwerk en de kaartbeelden. De zware ruwe hoogte- en satellietdata staan niet in deze map.
 - `tests/`: Playwright-tests. `node tests/alles.js` draait ze allemaal.
 - `sw.js`, `manifest.webmanifest`: de app werkt ook zonder bereik en kan op je beginscherm.
-- `.github/workflows/status.yml`: haalt in het seizoen overdag elk kwartier de stand op en zet die in de tak `status`.
+- `.github/workflows/status.yml`: haalt in het seizoen overdag de stand op (een gestarte beurt ververst drie uur lang elk kwartier) en zet die in de tak `status`.
 - `.github/workflows/controle.yml`: bouwt en test alles bij elke wijziging en elke ochtend.
 
 ## Goed om te weten

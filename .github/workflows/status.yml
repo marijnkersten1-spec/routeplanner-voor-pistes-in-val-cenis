@@ -1,8 +1,10 @@
 name: Liften en pistes bijwerken
-# Haalt in het seizoen overdag elk kwartier de stand op en zet die in de tak "status".
+# Haalt in het seizoen overdag de stand op en zet die in de tak "status".
+# GitHub slaat geplande beurten vaak over. Daarom ververst een gestarte beurt drie uur lang elk kwartier;
+# een nieuwe beurt neemt het over.
 on:
   schedule:
-    - cron: '4,19,34,49 6-16 * 12,1-4 *'
+    - cron: '4,19,34,49 5-16 * 12,1-4 *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,22 +13,30 @@ permissions:
   contents: write
 concurrency:
   group: status
+  cancel-in-progress: true
 jobs:
   status:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
-      - name: Vorige stand erbij
-        run: git fetch -q --depth 1 origin status && git show FETCH_HEAD:status.json > vorige.json || rm -f vorige.json
-      - run: python3 status.py || (sleep 45 && python3 status.py)
-      - name: Opslaan in de tak status
+      - name: Ophalen en opslaan in de tak status
         run: |
-          mkdir uit && cp status.json uit/ && cd uit
-          git init -q -b status
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status.json && git commit -qm "Stand van liften en pistes"
-          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -qf "https://github.com/${{ github.repository }}.git" status
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          keer() {
+            git fetch -q --depth 1 origin status && git show FETCH_HEAD:status.json > vorige.json || rm -f vorige.json
+            python3 status.py || return 1
+            rm -rf uit && mkdir uit && cp status.json uit/ || return 1
+            (cd uit && git init -q -b status && git add status.json && git commit -qm "Stand van liften en pistes" &&
+              git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -qf "https://github.com/${{ github.repository }}.git" status)
+          }
+          keer || { sleep 45; keer; }
+          for n in $(seq 12); do
+            uur=$(date -u +%-H)
+            if [ "$uur" -lt 5 ] || [ "$uur" -ge 17 ]; then echo "buiten de skitijd, klaar"; break; fi
+            sleep 900
+            keer || echo "deze keer niet gelukt, over een kwartier weer"
+          done
         env:
           TOKEN: ${{ github.token }}
